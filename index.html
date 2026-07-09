@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aura - AI Online Classroom</title>
+    <title>Aura - Secure Sign In</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -44,607 +44,177 @@
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
         }
-        .custom-scrollbar::-webkit-scrollbar {
-            width: 6px;
-        }
-        .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        .custom-scrollbar::-webkit-scrollbar-thumb {
-            background-color: rgba(168, 85, 247, 0.2);
-            border-radius: 10px;
-        }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex items-center justify-center p-4 transition-colors duration-200">
 
-    <!-- TOP NAVIGATION BAR -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/90 border-b border-rose-100 dark:border-slate-800/80 px-4 sm:px-6 py-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <div class="bg-gradient-to-tr from-brand-pink-500 to-brand-purple-600 text-white p-2.5 rounded-2xl shadow-lg shadow-purple-500/20">
-                <i data-lucide="book-open" class="w-6 h-6"></i>
-            </div>
-            <div>
-                <span class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-brand-pink-500 to-brand-purple-600 bg-clip-text text-transparent">AURA</span>
-                <span class="text-[10px] block text-slate-400 font-bold tracking-widest uppercase">Classroom</span>
-            </div>
-        </div>
-
-        <div class="flex items-center gap-3 sm:gap-4">
-            <!-- QUICK ROLE SWITCHER -->
-            <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex gap-1 text-xs">
-                <button onclick="switchRole('student')" id="btn-role-student" class="px-3 py-1.5 rounded-lg font-semibold transition-all bg-brand-pink-500 text-white shadow">
-                    Student
-                </button>
-                <button onclick="switchRole('teacher')" id="btn-role-teacher" class="px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-500 dark:text-slate-400">
-                    Teacher
-                </button>
-            </div>
-
-            <!-- LANGUAGE TOGGLE -->
-            <button onclick="toggleLanguage()" class="p-2.5 rounded-xl bg-brand-pink-50 dark:bg-brand-purple-950/30 text-brand-pink-600 dark:text-brand-purple-100 hover:scale-105 active:scale-95 transition-transform" id="lang-btn">
-                EN
-            </button>
-
-            <!-- THEME TOGGLE -->
-            <button onclick="toggleTheme()" class="p-2.5 rounded-xl bg-brand-pink-50 dark:bg-brand-purple-950/30 text-brand-pink-600 dark:text-brand-purple-100 hover:scale-105 active:scale-95 transition-transform">
-                <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- WRAPPER LAYOUT -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col lg:flex-row gap-8">
+    <!-- LOGIN CARD -->
+    <div class="w-full max-w-md bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-brand-pink-500/[0.02] border border-rose-100/40 dark:border-slate-800/80">
         
-        <!-- SIDEBAR NAVIGATION -->
-        <aside class="w-full lg:w-64 flex flex-col gap-2">
-            <nav class="space-y-1.5" id="sidebar-nav">
-                <!-- Navigation links are generated dynamically by initApp() -->
-            </nav>
-
-            <!-- Admin Controls (Only visible to Teachers/Administrators) -->
-            <div id="teacher-admin-menu" class="mt-6 pt-6 border-t border-slate-200 dark:border-slate-800 hidden">
-                <span class="px-4 text-[11px] font-bold tracking-wider uppercase text-slate-400 block mb-2" id="admin-header-label">Admin Controls</span>
-                <button onclick="switchSection('admin-dashboard')" id="nav-admin-dashboard" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-brand-purple-600 dark:text-brand-purple-300 hover:bg-brand-purple-50 dark:hover:bg-brand-purple-950/20 transition-all">
-                    <i data-lucide="settings" class="w-5 h-5"></i>
-                    <span id="admin-nav-label">Admin Dashboard</span>
-                </button>
+        <!-- Header Brand -->
+        <div class="text-center mb-8">
+            <div class="inline-flex bg-gradient-to-tr from-brand-pink-500 to-brand-purple-600 text-white p-3 rounded-2xl shadow-lg shadow-purple-500/20 mb-3">
+                <i data-lucide="lock" class="w-6 h-6"></i>
             </div>
-        </aside>
+            <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-brand-pink-500 to-brand-purple-600 bg-clip-text text-transparent">
+                AURA PORTAL
+            </h1>
+            <p class="text-slate-400 text-xs mt-1 font-medium tracking-wide uppercase">
+                Secure Classroom Authentication
+            </p>
+        </div>
 
-        <!-- MAIN DYNAMIC CONTAINER -->
-        <main class="flex-1 bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-xl shadow-brand-pink-500/[0.01] border border-rose-100/40 dark:border-slate-800/80">
-            
-            <!-- HEADER HEADER WIDGET -->
-            <div class="mb-8 p-6 rounded-2xl bg-gradient-to-r from-brand-pink-50 via-brand-purple-50 to-rose-50/30 dark:from-brand-purple-950/10 dark:via-brand-pink-950/5 dark:to-transparent border border-rose-100/20 flex justify-between items-center">
-                <div>
-                    <h1 class="text-2xl font-bold tracking-tight text-slate-800 dark:text-slate-100" id="welcome-text">
-                        Welcome to Aura
-                    </h1>
-                    <p class="text-slate-400 text-sm mt-1" id="welcome-subtext">
-                        Explore units, manage study materials, and complete tasks instantly.
-                    </p>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-pink-500 to-brand-purple-600 flex items-center justify-center text-white font-extrabold text-lg shadow-inner">
-                    <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+        <!-- System Message Box -->
+        <div id="auth-alert" class="hidden mb-4 p-4 rounded-xl text-xs flex items-center gap-2"></div>
+
+        <!-- Authentic Form -->
+        <form id="auth-form" onsubmit="handleAuth(event)" class="space-y-4">
+            <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider">Email Address</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <i data-lucide="mail" class="w-4 h-4"></i>
+                    </span>
+                    <input type="email" id="auth-email" required placeholder="name@domain.com" class="w-full text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-pink-500/20 transition-all" />
                 </div>
             </div>
 
-            <!-- DYNAMIC CONTENT SCREEN -->
-            <div id="content-area">
-                <!-- Content injected dynamically via renderSection() -->
+            <div>
+                <label class="block text-[11px] font-bold text-slate-400 mb-2 uppercase tracking-wider">Password</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+                        <i data-lucide="key" class="w-4 h-4"></i>
+                    </span>
+                    <input type="password" id="auth-password" required placeholder="••••••••" class="w-full text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950 focus:outline-none focus:ring-2 focus:ring-brand-pink-500/20 transition-all" />
+                </div>
             </div>
 
-        </main>
+            <button type="submit" id="submit-btn" class="w-full bg-gradient-to-r from-brand-pink-500 to-brand-purple-600 text-white font-bold text-xs py-3 rounded-xl hover:opacity-95 shadow transition-all flex items-center justify-center gap-2">
+                <span>Sign In</span>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+        </form>
+
+        <!-- Toggle Sign-In / Register Mode -->
+        <div class="mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 text-center">
+            <button onclick="toggleAuthMode()" id="toggle-mode-btn" class="text-xs font-semibold text-brand-purple-600 dark:text-brand-purple-300 hover:underline">
+                Don't have an account? Sign up
+            </button>
+        </div>
     </div>
 
-    <!-- MAIN JAVASCRIPT LOGIC -->
+    <!-- SCRIPT INFRASTRUCTURE -->
     <script>
-        // Configured Live Supabase Credentials
+        // Loaded Live Connection Variables
         const SUPABASE_URL = "https://apiopwxzkhasjdxxiyfm.supabase.co"; 
         const SUPABASE_ANON_KEY = "sb_publishable__6RAHlW66OYpdnydHirmjg_vcECnJbD";
         let supabase = null;
 
-        // Initialize Supabase Client
+        let authMode = 'login'; // 'login' | 'signup'
+
         try {
             supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         } catch(e) {
-            console.error("Critical: Supabase SDK could not initialize.", e);
+            console.error("Supabase SDK initialization failed.", e);
         }
 
-        // Global State Variables
-        let currentLanguage = 'en';
-        let currentRole = 'student'; 
-        let activeSection = 'home';
-        let darkMode = false;
+        // Handle Form Submission
+        async function handleAuth(event) {
+            event.preventDefault();
+            const alertBox = document.getElementById('auth-alert');
+            const submitBtn = document.getElementById('submit-btn');
+            
+            const email = document.getElementById('auth-email').value;
+            const password = document.getElementById('auth-password').value;
 
-        // Fallback default dataset (If tables are currently empty)
-        let appData = {
-            units: [],
-            resources: [],
-            assignments: [],
-            announcements: [],
-            calendar_events: [],
-            course_meta: {
-                syllabus: {
-                    en: "Welcome to AURA Online. Over 12 weeks, we examine neural networks, parsing configurations, and system metrics.",
-                    es: "Bienvenido a AURA en línea. Durante 12 semanas, examinaremos las redes neuronales, las configuraciones de análisis sintáctico y las métricas de sistemas."
-                }
-            }
-        };
+            // Clear visual statuses
+            alertBox.className = "hidden mb-4 p-4 rounded-xl text-xs flex items-center gap-2";
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Processing...";
 
-        // Complete Bilingual Translation Library
-        const textDict = {
-            en: {
-                home: "Home Dashboard",
-                syllabus: "Syllabus Plan",
-                units: "Course Units",
-                resources: "Resources Library",
-                assignments: "Assignments",
-                announcements: "Reminders & Posts",
-                calendar: "Course Calendar",
-                adminDashboard: "Admin Console",
-                welcomeHeader: "Welcome back!",
-                welcomeSub: "Manage and modify study variables instantly.",
-                addUnit: "New Unit",
-                addResource: "Add Resource",
-                addAssignment: "New Assignment",
-                addAnnouncement: "Post Announcement",
-                addEvent: "Schedule Event",
-                save: "Save Changes",
-                delete: "Delete",
-                edit: "Edit",
-                upload: "Upload File",
-                deadline: "Deadline",
-                status: "Status",
-                pending: "Pending",
-                submitted: "Submitted",
-                graded: "Graded",
-                score: "Score",
-                feedback: "Teacher Feedback",
-                all: "All Files",
-                searchPlaceholder: "Search resources, files...",
-            },
-            es: {
-                home: "Inicio",
-                syllabus: "Programa de Estudios",
-                units: "Unidades del Curso",
-                resources: "Biblioteca de Recursos",
-                assignments: "Tareas",
-                announcements: "Anuncios y Recordatorios",
-                calendar: "Calendario",
-                adminDashboard: "Consola de Admin",
-                welcomeHeader: "¡Bienvenido de nuevo!",
-                welcomeSub: "Administre y modifique las variables de estudio al instante.",
-                addUnit: "Nueva Unidad",
-                addResource: "Añadir Recurso",
-                addAssignment: "Nueva Tarea",
-                addAnnouncement: "Publicar Anuncio",
-                addEvent: "Programar Evento",
-                save: "Guardar Cambios",
-                delete: "Eliminar",
-                edit: "Editar",
-                upload: "Subir Archivo",
-                deadline: "Fecha Límite",
-                status: "Estado",
-                pending: "Pendiente",
-                submitted: "Entregado",
-                graded: "Calificado",
-                score: "Calificación",
-                feedback: "Retroalimentación",
-                all: "Todos",
-                searchPlaceholder: "Buscar recursos, archivos...",
-            }
-        };
-
-        // Initialize application configuration
-        async function initApp() {
-            await fetchSupabaseData();
-            renderNavigation();
-            renderSection();
-            lucide.createIcons();
-        }
-
-        // Fetch dynamic parameters from Supabase Tables
-        async function fetchSupabaseData() {
-            if (!supabase) return;
             try {
-                const [unitsRes, resRes, assignRes, annRes, calendarRes, metaRes] = await Promise.all([
-                    supabase.from('units').select('*').order('sort_order', { ascending: true }),
-                    supabase.from('resources').select('*'),
-                    supabase.from('assignments').select('*'),
-                    supabase.from('announcements').select('*').order('created_at', { ascending: false }),
-                    supabase.from('calendar_events').select('*').order('event_date', { ascending: true }),
-                    supabase.from('course_meta').select('*')
-                ]);
+                if (authMode === 'login') {
+                    // Log in using credentials
+                    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+                    if (error) throw error;
+                    
+                    showAlert("Authentication successful. Loading profile...", "success");
+                    
+                    // Fetch user role from database
+                    const { data: profile, error: profileError } = await supabase
+                        .from('profiles')
+                        .select('role')
+                        .eq('id', data.user.id)
+                        .single();
+                        
+                    if (profileError) {
+                        console.warn("No custom database profile found. Defaulting to Student roles.", profileError);
+                    }
 
-                if (unitsRes.data && unitsRes.data.length > 0) appData.units = unitsRes.data;
-                if (resRes.data && resRes.data.length > 0) appData.resources = resRes.data;
-                if (assignRes.data && assignRes.data.length > 0) appData.assignments = assignRes.data;
-                if (annRes.data && annRes.data.length > 0) appData.announcements = annRes.data;
-                if (calendarRes.data && calendarRes.data.length > 0) appData.calendar_events = calendarRes.data;
-                if (metaRes.data && metaRes.data.length > 0) {
-                    metaRes.data.forEach(item => {
-                        appData.course_meta[item.key] = item.content;
-                    });
+                    // Redirect window to classroom, setting dynamic cookie session state
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 1000);
+
+                } else {
+                    // Complete Sign Up Pipeline
+                    const { data, error } = await supabase.auth.signUp({ email, password });
+                    if (error) throw error;
+                    
+                    showAlert("Registration successful! Check your email inbox to confirm.", "success");
+                    toggleAuthMode();
                 }
             } catch (err) {
-                console.error("Database retrieve error. Running structural interface components.", err);
+                showAlert(err.message, "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = authMode === 'login' ? '<span>Sign In</span><i data-lucide="chevron-right" class="w-4 h-4"></i>' : '<span>Sign Up</span><i data-lucide="chevron-right" class="w-4 h-4"></i>';
+                lucide.createIcons();
             }
         }
 
-        // Switch App Role
-        function switchRole(role) {
-            currentRole = role;
-            const isTeacher = role === 'teacher';
-            
-            document.getElementById('btn-role-student').className = isTeacher 
-                ? "px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-500 dark:text-slate-400" 
-                : "px-3 py-1.5 rounded-lg font-semibold transition-all bg-brand-pink-500 text-white shadow";
+        // Toggle form setup visually
+        function toggleAuthMode() {
+            authMode = authMode === 'login' ? 'signup' : 'login';
+            const toggleBtn = document.getElementById('toggle-mode-btn');
+            const submitBtn = document.getElementById('submit-btn');
 
-            document.getElementById('btn-role-teacher').className = isTeacher 
-                ? "px-3 py-1.5 rounded-lg font-semibold transition-all bg-brand-purple-600 text-white shadow" 
-                : "px-3 py-1.5 rounded-lg font-semibold transition-all text-slate-500 dark:text-slate-400";
-
-            const adminMenu = document.getElementById('teacher-admin-menu');
-            if (isTeacher) {
-                adminMenu.classList.remove('hidden');
+            if (authMode === 'signup') {
+                submitBtn.innerHTML = '<span>Sign Up</span><i data-lucide="chevron-right" class="w-4 h-4"></i>';
+                toggleBtn.innerText = "Already have an account? Sign in";
             } else {
-                adminMenu.classList.add('hidden');
-                if (activeSection === 'admin-dashboard') {
-                    switchSection('home');
-                }
+                submitBtn.innerHTML = '<span>Sign In</span><i data-lucide="chevron-right" class="w-4 h-4"></i>';
+                toggleBtn.innerText = "Don't have an account? Sign up";
             }
-            renderNavigation();
+            lucide.createIcons();
         }
 
-        // Toggle Language
-        function toggleLanguage() {
-            currentLanguage = currentLanguage === 'en' ? 'es' : 'en';
-            document.getElementById('lang-btn').innerText = currentLanguage.toUpperCase();
+        // Helper to display system messages
+        function showAlert(message, type) {
+            const alertBox = document.getElementById('auth-alert');
+            alertBox.classList.remove('hidden');
+            alertBox.innerText = message;
             
-            const t = textDict[currentLanguage];
-            document.getElementById('welcome-text').innerText = t.welcomeHeader;
-            document.getElementById('welcome-subtext').innerText = t.welcomeSub;
-            document.getElementById('admin-header-label').innerText = currentLanguage === 'en' ? 'Admin Controls' : 'Consola Admin';
-            document.getElementById('admin-nav-label').innerText = t.adminDashboard;
-
-            renderNavigation();
-            renderSection();
-        }
-
-        // Dark Mode Configuration Toggle
-        function toggleTheme() {
-            darkMode = !darkMode;
-            const html = document.documentElement;
-            const icon = document.getElementById('theme-icon');
-            if (darkMode) {
-                html.classList.add('dark');
-                icon.setAttribute('data-lucide', 'sun');
+            if (type === 'success') {
+                alertBox.classList.add('bg-emerald-50', 'dark:bg-emerald-950/20', 'text-emerald-600', 'dark:text-emerald-400', 'border', 'border-emerald-100');
             } else {
-                html.classList.remove('dark');
-                icon.setAttribute('data-lucide', 'moon');
+                alertBox.classList.add('bg-rose-50', 'dark:bg-rose-950/20', 'text-rose-600', 'dark:text-rose-400', 'border', 'border-rose-100');
             }
+        }
+
+        // Dynamic initialization
+        window.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
-        }
-
-        // Route section handler
-        function switchSection(sectionId) {
-            activeSection = sectionId;
-            renderNavigation();
-            renderSection();
-        }
-
-        function getLocalized(obj, keyEn, keyEs) {
-            if (!obj) return '';
-            return currentLanguage === 'en' ? (obj[keyEn] || '') : (obj[keyEs] || '');
-        }
-
-        // Left Nav Renderer
-        function renderNavigation() {
-            const nav = document.getElementById('sidebar-nav');
-            const t = textDict[currentLanguage];
             
-            const navItems = [
-                { id: 'home', label: t.home, icon: 'home' },
-                { id: 'syllabus', label: t.syllabus, icon: 'info' },
-                { id: 'units', label: t.units, icon: 'folder' },
-                { id: 'resources', label: t.resources, icon: 'library' },
-                { id: 'assignments', label: t.assignments, icon: 'file-text' },
-                { id: 'calendar', label: t.calendar, icon: 'calendar' },
-                { id: 'announcements', label: t.announcements, icon: 'bell' }
-            ];
-
-            nav.innerHTML = navItems.map(item => {
-                const isActive = activeSection === item.id;
-                const activeClasses = isActive 
-                    ? "bg-gradient-to-r from-brand-pink-500 to-brand-purple-600 text-white shadow-md shadow-brand-pink-500/10" 
-                    : "text-slate-500 hover:bg-brand-pink-50/50 hover:text-brand-pink-600 dark:text-slate-400 dark:hover:bg-brand-purple-950/20";
-                return `
-                    <button onclick="switchSection('${item.id}')" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold transition-all duration-150 ${activeClasses}">
-                        <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-                        <span>${item.label}</span>
-                    </button>
-                `;
-            }).join('');
-            
-            lucide.createIcons();
-        }
-
-        // Section render manager
-        function renderSection() {
-            const container = document.getElementById('content-area');
-            const t = textDict[currentLanguage];
-
-            if (activeSection === 'home') {
-                container.innerHTML = `
-                    <div class="space-y-8 animate-fade-in">
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div class="p-5 rounded-2xl border border-rose-100 dark:border-slate-800 bg-gradient-to-b from-white to-brand-pink-50/10 dark:from-slate-900">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-pink-500 mb-1">${t.units}</h3>
-                                <div class="text-2xl font-extrabold">${appData.units.length}</div>
-                            </div>
-                            <div class="p-5 rounded-2xl border border-rose-100 dark:border-slate-800 bg-gradient-to-b from-white to-brand-purple-50/10 dark:from-slate-900">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-purple-500 mb-1">${t.assignments}</h3>
-                                <div class="text-2xl font-extrabold">${appData.assignments.length}</div>
-                            </div>
-                            <div class="p-5 rounded-2xl border border-rose-100 dark:border-slate-800 bg-gradient-to-b from-white to-brand-pink-50/10 dark:from-slate-900">
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-brand-pink-500 mb-1">${t.resources}</h3>
-                                <div class="text-2xl font-extrabold">${appData.resources.length}</div>
-                            </div>
-                        </div>
-
-                        <!-- Top Announcements Feed -->
-                        <div class="space-y-4">
-                            <h2 class="text-lg font-bold flex items-center gap-2"><i data-lucide="bell" class="text-brand-pink-500 w-5 h-5"></i>${t.announcements}</h2>
-                            <div class="space-y-3">
-                                ${appData.announcements.length === 0 ? `
-                                    <div class="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400 py-8">
-                                        No announcements found. Add them through the Admin Dashboard.
-                                    </div>
-                                ` : appData.announcements.slice(0, 2).map(ann => `
-                                    <div class="p-4 rounded-xl border border-rose-100/40 dark:border-slate-800 bg-white dark:bg-slate-900/40">
-                                        <h4 class="font-bold text-slate-800 dark:text-slate-100">${getLocalized(ann, 'title_en', 'title_es')}</h4>
-                                        <p class="text-slate-600 dark:text-slate-300 text-sm mt-1">${getLocalized(ann, 'content_en', 'content_es')}</p>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'syllabus') {
-                container.innerHTML = `
-                    <div class="space-y-4">
-                        <h2 class="text-xl font-bold flex items-center gap-2 border-b pb-2 dark:border-slate-800"><i data-lucide="info" class="text-brand-purple-600"></i>${t.syllabus}</h2>
-                        <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border dark:border-slate-800">
-                            <p class="whitespace-pre-wrap text-slate-600 dark:text-slate-300 text-sm leading-relaxed">${getLocalized(appData.course_meta.syllabus, 'en', 'es')}</p>
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'units') {
-                container.innerHTML = `
-                    <div class="space-y-6">
-                        <h2 class="text-xl font-bold border-b pb-2 dark:border-slate-800 flex items-center gap-2"><i data-lucide="folder" class="text-brand-pink-500"></i>${t.units}</h2>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            ${appData.units.length === 0 ? `
-                                <div class="col-span-2 p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
-                                    No units configured. Connect to your database or create them as a Teacher admin.
-                                </div>
-                            ` : appData.units.map(unit => `
-                                <div class="p-5 rounded-2xl border border-rose-100/60 dark:border-slate-800 bg-white dark:bg-slate-900/50">
-                                    <h3 class="font-bold text-slate-800 dark:text-slate-100">${getLocalized(unit, 'title_en', 'title_es')}</h3>
-                                    <p class="text-slate-400 text-xs mt-1">${getLocalized(unit, 'description_en', 'description_es')}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'resources') {
-                container.innerHTML = `
-                    <div class="space-y-6">
-                        <h2 class="text-xl font-bold border-b pb-2 dark:border-slate-800 flex items-center gap-2"><i data-lucide="library" class="text-brand-purple-500"></i>${t.resources}</h2>
-                        <div class="space-y-3">
-                            ${appData.resources.length === 0 ? `
-                                <div class="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
-                                    No database resource items located.
-                                </div>
-                            ` : appData.resources.map(res => `
-                                <div class="p-4 rounded-xl border border-rose-50 dark:border-slate-800/80 bg-white dark:bg-slate-900/20 flex justify-between items-center">
-                                    <div class="flex items-center gap-3">
-                                        <i data-lucide="file" class="text-brand-pink-500 w-5 h-5"></i>
-                                        <span class="font-semibold text-sm">${getLocalized(res, 'title_en', 'title_es')}</span>
-                                    </div>
-                                    <span class="text-xs uppercase bg-brand-pink-50 dark:bg-brand-purple-950/40 text-brand-pink-600 dark:text-brand-purple-300 px-2.5 py-1 rounded-md font-semibold">${res.type}</span>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'assignments') {
-                container.innerHTML = `
-                    <div class="space-y-6">
-                        <h2 class="text-xl font-bold border-b pb-2 dark:border-slate-800 flex items-center gap-2"><i data-lucide="file-text" class="text-brand-pink-500"></i>${t.assignments}</h2>
-                        <div class="space-y-4">
-                            ${appData.assignments.length === 0 ? `
-                                <div class="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
-                                    No current assignments configured.
-                                </div>
-                            ` : appData.assignments.map(assign => `
-                                <div class="p-5 rounded-2xl border border-rose-50 dark:border-slate-800 bg-white dark:bg-slate-900/20 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-                                    <div>
-                                        <span class="text-xs font-bold text-brand-pink-500 uppercase tracking-wider">Max Points: ${assign.max_points}</span>
-                                        <h3 class="font-bold text-slate-800 dark:text-slate-100 mt-1">${getLocalized(assign, 'title_en', 'title_es')}</h3>
-                                        <p class="text-slate-400 text-xs mt-1">${getLocalized(assign, 'description_en', 'description_es')}</p>
-                                        <p class="text-[11px] text-slate-500 font-semibold mt-2 flex items-center gap-1">
-                                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${t.deadline}: ${new Date(assign.due_date).toLocaleString()}
-                                        </p>
-                                    </div>
-                                    <button class="bg-gradient-to-r from-brand-pink-500 to-brand-purple-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl flex items-center gap-1.5 hover:opacity-95 shadow">
-                                        <i data-lucide="upload" class="w-4 h-4"></i> ${t.upload}
-                                    </button>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'calendar') {
-                container.innerHTML = `
-                    <div class="space-y-6">
-                        <h2 class="text-xl font-bold border-b pb-2 dark:border-slate-800 flex items-center gap-2"><i data-lucide="calendar" class="text-brand-purple-600"></i>${t.calendar}</h2>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            ${appData.calendar_events.length === 0 ? `
-                                <div class="col-span-2 p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
-                                    No calendar items created.
-                                </div>
-                            ` : appData.calendar_events.map(ev => `
-                                <div class="p-4 rounded-xl border border-rose-50 dark:border-slate-800 bg-white dark:bg-slate-900/10 flex items-center gap-4">
-                                    <div class="bg-brand-pink-50 dark:bg-brand-purple-950/40 p-3 rounded-xl text-center min-w-[64px]">
-                                        <span class="block text-xs uppercase font-extrabold text-brand-pink-600 dark:text-brand-pink-400">${new Date(ev.event_date).toLocaleDateString(currentLanguage, {month: 'short'})}</span>
-                                        <span class="block text-xl font-bold text-slate-800 dark:text-slate-100">${new Date(ev.event_date).getDate()}</span>
-                                    </div>
-                                    <div>
-                                        <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100">${getLocalized(ev, 'title_en', 'title_es')}</h4>
-                                        <span class="text-[11px] text-slate-400 uppercase font-semibold tracking-wider">${ev.event_type}</span>
-                                    </div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'announcements') {
-                container.innerHTML = `
-                    <div class="space-y-6">
-                        <h2 class="text-xl font-bold border-b pb-2 dark:border-slate-800 flex items-center gap-2"><i data-lucide="bell" class="text-brand-pink-500"></i>${t.announcements}</h2>
-                        <div class="space-y-4">
-                            ${appData.announcements.length === 0 ? `
-                                <div class="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-sm text-slate-400">
-                                    No announcements loaded.
-                                </div>
-                            ` : appData.announcements.map(ann => `
-                                <div class="p-5 rounded-2xl border border-rose-50 dark:border-slate-800 bg-white dark:bg-slate-900/10">
-                                    <h3 class="font-bold text-slate-800 dark:text-slate-100">${getLocalized(ann, 'title_en', 'title_es')}</h3>
-                                    <p class="text-slate-400 text-xs mt-1">${new Date(ann.created_at).toLocaleString()}</p>
-                                    <p class="text-slate-600 dark:text-slate-300 text-sm mt-3 leading-relaxed">${getLocalized(ann, 'content_en', 'content_es')}</p>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            else if (activeSection === 'admin-dashboard' && currentRole === 'teacher') {
-                renderAdminDashboard(container, t);
-            }
-
-            lucide.createIcons();
-        }
-
-        // Render Dynamic Teacher Admin Panel
-        function renderAdminDashboard(container, t) {
-            container.innerHTML = `
-                <div class="space-y-8 animate-fade-in">
-                    <div>
-                        <h2 class="text-2xl font-bold bg-gradient-to-r from-brand-purple-600 to-brand-pink-500 bg-clip-text text-transparent">Teacher Console</h2>
-                        <p class="text-xs text-slate-400 mt-1">Add resources, update units, and manage syllabus content dynamically.</p>
-                    </div>
-
-                    <!-- Add Unit Form & Unit list -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                        <div class="lg:col-span-1 p-5 rounded-2xl border border-rose-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/20 space-y-4">
-                            <h4 class="font-bold text-sm">Add New Unit</h4>
-                            <input id="new-unit-title-en" placeholder="Unit Title (EN)" class="w-full text-xs p-3 rounded-lg border dark:bg-slate-900 dark:border-slate-800" />
-                            <input id="new-unit-title-es" placeholder="Unit Title (ES)" class="w-full text-xs p-3 rounded-lg border dark:bg-slate-900 dark:border-slate-800" />
-                            <textarea id="new-unit-desc-en" placeholder="Description (EN)" rows="3" class="w-full text-xs p-3 rounded-lg border dark:bg-slate-900 dark:border-slate-800"></textarea>
-                            <textarea id="new-unit-desc-es" placeholder="Description (ES)" rows="3" class="w-full text-xs p-3 rounded-lg border dark:bg-slate-900 dark:border-slate-800"></textarea>
-                            <button onclick="adminAddUnit()" class="w-full bg-brand-purple-600 text-white font-bold text-xs py-2.5 rounded-xl hover:opacity-95">+ Add Unit</button>
-                        </div>
-
-                        <div class="lg:col-span-2 space-y-3">
-                            <h4 class="font-bold text-sm">Active Units List</h4>
-                            <div class="space-y-2">
-                                ${appData.units.length === 0 ? `
-                                    <div class="p-4 rounded-xl border border-dashed border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
-                                        No active units created yet.
-                                    </div>
-                                ` : appData.units.map(unit => `
-                                    <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                                        <div>
-                                            <h5 class="font-bold text-sm">${getLocalized(unit, 'title_en', 'title_es')}</h5>
-                                            <p class="text-xs text-slate-400">${getLocalized(unit, 'description_en', 'description_es')}</p>
-                                        </div>
-                                        <button onclick="adminDeleteRecord('units', '${unit.id}')" class="text-red-500 hover:scale-105 p-2">
-                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                        </button>
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            `;
-        }
-
-        // Admin Action: Create Unit
-        async function adminAddUnit() {
-            const titleEn = document.getElementById('new-unit-title-en').value;
-            const titleEs = document.getElementById('new-unit-title-es').value;
-            const descEn = document.getElementById('new-unit-desc-en').value;
-            const descEs = document.getElementById('new-unit-desc-es').value;
-
-            if(!titleEn || !titleEs) return alert("Please fill out required language fields.");
-
-            const newUnit = {
-                title_en: titleEn,
-                title_es: titleEs,
-                description_en: descEn,
-                description_es: descEs,
-                sort_order: appData.units.length
-            };
-
+            // Check if user is already authenticated
             if (supabase) {
-                const { data, error } = await supabase.from('units').insert([newUnit]).select();
-                if (error) {
-                    return alert("Supabase insert fault: " + error.message);
-                }
-                if (data && data[0]) {
-                    appData.units.push(data[0]);
-                }
-            } else {
-                newUnit.id = Date.now().toString();
-                appData.units.push(newUnit);
-            }
-
-            renderSection();
-        }
-
-        // Admin Action: Delete Record
-        async function adminDeleteRecord(table, id) {
-            if (confirm("Confirm deletion of selected content parameter?")) {
-                if (supabase) {
-                    const { error } = await supabase.from(table).delete().eq('id', id);
-                    if (error) {
-                        return alert("Delete operation failed: " + error.message);
+                supabase.auth.getSession().then(({ data: { session } }) => {
+                    if (session) {
+                        window.location.href = "index.html";
                     }
-                }
-                appData[table] = appData[table].filter(item => item.id !== id);
-                renderSection();
+                });
             }
-        }
-
-        // Run application setup on page mount
-        window.addEventListener('DOMContentLoaded', initApp);
+        });
     </script>
 </body>
 </html>
